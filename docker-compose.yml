@@ -23,7 +23,6 @@ services:
     image: app:cs429_gem5  # The name of the image
     volumes:
       - .:/gem5
-    user: "${UID}:${GID}"
     container_name: cs429_gem5
     stdin_open: true
     tty: true
