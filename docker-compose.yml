@@ -21,5 +21,11 @@ services:
       context: . 
       dockerfile: Dockerfile
     image: app:cs429_gem5  # The name of the image
+    volumes:
+      - .:/gem5
+    user: "${UID}:${GID}"
     container_name: cs429_gem5
+    stdin_open: true
+    tty: true
+    command: bash
     # command: python3 manage.py runserver 0.0.0.0:8000  # Run on start
