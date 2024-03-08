@@ -31,8 +31,10 @@ RUN apt-get update && apt -y update && apt -y upgrade && \
     apt -y install build-essential git m4 scons zlib1g zlib1g-dev \
     libprotobuf-dev protobuf-compiler libprotoc-dev libgoogle-perftools-dev \
     python3-dev doxygen libboost-all-dev libhdf5-serial-dev python3-pydot \
-    libpng-dev libelf-dev pkg-config pip python3-venv black libcapstone-dev
+    libpng-dev libelf-dev pkg-config pip python3-venv black libcapstone-dev &&\
+    apt-get install sudo && /bin/bash
 
 RUN pip install mypy pre-commit
+
 
 ENV PATH=/gem5/gem5/build/X86:${PATH}
