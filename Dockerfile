@@ -34,3 +34,5 @@ RUN apt-get update && apt -y update && apt -y upgrade && \
     libpng-dev libelf-dev pkg-config pip python3-venv black libcapstone-dev
 
 RUN pip install mypy pre-commit
+
+ENV PATH=/gem5/gem5/build/X86:${PATH}
