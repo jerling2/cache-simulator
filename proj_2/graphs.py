@@ -10,10 +10,10 @@ import re
 
 # =========== Variables =========== #
 VARIABLES = {
-    "l1_associativity" : ("L1 Associativity", "ways"),
-    "l1d_size" : ("L1D Cache Size","bytes"),
-    "l1i_size" : ("LI Cache Size", "bytes"),
-    "l2_size" : ("L2 Cache Size", "bytes"), 
+    "l1_associativity" : [1, 2, 4, 8, 16, 32],
+    "l1d_size" : [32, 64, 128, 256, 512, 1024],
+    "l1i_size" : [32, 64, 128, 256, 512, 1024],
+    "l2_size" : [128, 256, 512, 1024, 2048, 5096] 
 }
 
 class Graph:
@@ -83,31 +83,22 @@ def get_seconds() -> float:
     seconds = re.search("[0-9]+.[0-9]+", line)
     return float(seconds)
 
-def execute_part(part: int, args: str) -> None:
-
-
-
-    if part == 1:   # Unified Cache
-        cmd = "gem5.opt part1.py --associativity 
-        os.system("")
-    elif part == 2: # L1D/L2D Cache
-
-    else:           # L2 Cache
-
-    return
-
-
-
 
 def main(options: argparse.Namespace) -> None:
-    
-    print(f"\nAdd optional params: gem5.opt part")
 
-    if options.part_number == 3:
-        arch_type = input("Cache Arch Type (U for Unified, S for Separate): ")
-        associativity = f" --associativity {input("Associativity Level: ")}"
-        
-        os.system("")
+    base_cmd = "gem5.opt part{options.part_number}.py"
+    graph = Graph("test.png")
+
+    if options.part_number in [1, 2]:
+        for assoc in ASSOCS:
+            os.system(f"{base_cmd} --associativity {assoc}")
+            time = get_seconds()
+    else:
+        dep_var = input(f"\nWhat variable (l1d_size, l1i_size, or l2_size): ")
+        for variable in VARIABLES[dep_var]:
+            os.system(f"{base_cmd} --{dep_var} {variable}")
+            time = get_seconds()
+    
 
 
 if __name__ == "__main__":
@@ -115,7 +106,7 @@ if __name__ == "__main__":
     parser.add_argument("part_number", type=int, help="Generate graphs for a specific part. (Either 3 or 4)")
     options = parser.parse_args()
     
-    if options.part_number not in [3, 4]:
-        raise ValueError("Part Number must be either 3 or 4")
+    if options.part_number not in [1, 2, 4]:
+        raise ValueError("Part Number must be either 1, 2, or 4")
 
     main(options)
